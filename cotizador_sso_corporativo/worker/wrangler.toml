@@ -1,0 +1,41 @@
+name = "cotizador-sso-worker"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+# ==========================
+# Variables (NO secretos)
+# ==========================
+[vars]
+# IMPORTANTE:
+# - ALLOWED_ORIGINS debe incluir TU GitHub Pages (https://<usuario>.github.io o dominio propio)
+# - Puedes separar múltiples orígenes con coma.
+ALLOWED_ORIGINS = "http://localhost:8788,https://dbermeo.github.io"
+
+
+# Entra ID
+ENTRA_TENANT_ID = "480bd49c-6f89-4faa-b39e-c7728d95d130"
+# Normalmente el 'aud' del access token será algo como: api://<API-APP-ID>
+ENTRA_API_AUDIENCE = "api://66130291-fc50-43f1-943c-6818dac1ba99"
+
+# Scope mínimo requerido para usar el API (viene en claim 'scp')
+# Si reusas tu app actual de Nexo, probablemente sea: basedeconocimiento
+ENTRA_REQUIRED_SCOPE = "basedeconocimiento"
+
+# Role o scope que se considera ADMIN para administrar tarifas/discounts/matriz/convenios
+# Crea un App Role en Entra, o usa un scope exclusivo para admins.
+ENTRA_ADMIN_ROLE = "cotizador.admin"
+
+# Límites
+MAX_BODY_BYTES = 400000
+RATE_LIMIT = 60
+RATE_WINDOW_MS = 60000
+CACHE_TTL_JWKS_S = 3600
+
+# ==========================
+# D1 database binding
+# ==========================
+[[d1_databases]]
+binding = "DB"
+database_name = "cotizador_db"
+# Te lo da el comando: npx wrangler d1 create cotizador_db
+database_id = "7bd9984c-d008-48c6-89ab-ccde79bdf7f1"
